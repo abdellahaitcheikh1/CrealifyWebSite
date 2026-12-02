@@ -51,11 +51,11 @@ const WhatsAppFloat: React.FC = () => {
                 animate={{ opacity: 1, x: 0, scale: 1 }}
                 exit={{ opacity: 0, x: 20, scale: 0.8 }}
                 transition={{ duration: 0.3 }}
-                className="relative bg-paper border-2 border-ink shadow-hard-sm p-3 sm:p-4 max-w-[220px] sm:max-w-[260px] mb-2"
+                className="relative bg-white rounded-2xl shadow-2xl p-3 sm:p-4 max-w-[220px] sm:max-w-[260px] mb-2"
               >
                 <button
                   onClick={() => setShowTooltip(false)}
-                  className="absolute -top-2 -right-2 w-5 h-5 border-2 border-ink bg-lemon flex items-center justify-center hover:bg-gray-300 transition-colors focus:outline-none"
+                  className="absolute -top-2 -right-2 w-5 h-5 rounded-full bg-gray-200 flex items-center justify-center hover:bg-gray-300 transition-colors focus:outline-none"
                   aria-label="Fermer"
                 >
                   <X size={10} className="text-gray-600" />
@@ -64,7 +64,7 @@ const WhatsAppFloat: React.FC = () => {
                   👋 Besoin d&apos;une vidéo UGC ? Écrivez-nous sur WhatsApp&nbsp;!
                 </p>
                 {/* Triangle pointer */}
-                <div className="absolute -right-2 bottom-4 w-0 h-0 border-t-[6px] border-t-transparent border-b-[6px] border-b-transparent border-l-[8px] border-l-ink" />
+                <div className="absolute -right-2 bottom-4 w-0 h-0 border-t-[6px] border-t-transparent border-b-[6px] border-b-transparent border-l-[8px] border-l-white" />
               </motion.div>
             )}
           </AnimatePresence>
@@ -72,7 +72,7 @@ const WhatsAppFloat: React.FC = () => {
           {/* Button */}
           <button
             onClick={handleClick}
-            className="press w-14 h-14 sm:w-16 sm:h-16 border-2 border-ink flex items-center justify-center shadow-hard-sm"
+            className="w-14 h-14 sm:w-16 sm:h-16 rounded-full flex items-center justify-center shadow-[0_12px_30px_-6px_rgba(37,211,102,.6)] transition hover:scale-105"
             style={{ backgroundColor: '#25D366' }}
             aria-label="Nous contacter sur WhatsApp"
           >
