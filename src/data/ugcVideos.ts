@@ -1,4 +1,10 @@
+import { videoUrl } from '../utils/media';
+import kawtar from '../assets/creators/kawtar.jpg';
+import salma from '../assets/creators/salma.jpg';
+import anas from '../assets/creators/anas.jpeg';
+
 export interface ShowcaseVideo {
+  poster: string;
   id: string;
   title: string;
   subtitle: string;
@@ -17,9 +23,10 @@ export interface ShowcaseVideo {
 export const SHOWCASE_VIDEOS: ShowcaseVideo[] = [
   {
     id: 'pyjama-femme',
+    poster: kawtar,
     title: 'Pyjama Satin Luxe',
     subtitle: 'Mode & Prêt-à-porter',
-    src: '/videos/pyjama_femme.mp4',
+    src: videoUrl('/videos/pyjama_femme.mp4'),
     category: 'E-commerce Mode',
     categoryColor: '#E91E8C',
     creator: 'Kawtar',
@@ -28,9 +35,10 @@ export const SHOWCASE_VIDEOS: ShowcaseVideo[] = [
   },
   {
     id: 'bestef-beauty',
+    poster: salma,
     title: 'Bestef — Sérum Éclat',
     subtitle: 'Beauté & Skincare',
-    src: '/videos/bestef.mp4',
+    src: videoUrl('/videos/bestef.mp4'),
     category: 'Cosmétique',
     categoryColor: '#893EB8',
     creator: 'Salma',
@@ -39,9 +47,10 @@ export const SHOWCASE_VIDEOS: ShowcaseVideo[] = [
   },
   {
     id: 'serrurier-service',
+    poster: anas,
     title: 'Serrurier Express 24/7',
     subtitle: 'Service & Dépannage Urgence',
-    src: '/videos/serrur_service.mp4',
+    src: videoUrl('/videos/serrur_service.mp4'),
     category: 'Services & B2B',
     categoryColor: '#16A34A',
     creator: 'Mehdi',

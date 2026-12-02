@@ -13,7 +13,6 @@ export default defineConfig({
       output: {
         manualChunks: {
           framer: ['framer-motion'],
-          swiper: ['swiper'],
         },
       },
     },

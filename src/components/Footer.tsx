@@ -1,6 +1,6 @@
 import React from 'react';
-import { Video, Phone, Mail, MapPin } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { Phone, Mail, MapPin } from 'lucide-react';
+import { scrollToId } from './Header';
 
 const whatsappNumber = '+212621309235';
 
@@ -30,108 +30,50 @@ const YoutubeIcon: React.FC<{ size?: number }> = ({ size = 18 }) => (
   </svg>
 );
 
-const Footer: React.FC = () => {
-  const handleNavClick = (href: string) => {
-    const el = document.querySelector(href);
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
-  };
+const Footer: React.FC = () => (
+  <footer className="bg-ink text-paper">
+    <div className="mx-auto max-w-7xl px-5 pt-16 lg:px-8">
+      <p className="font-display text-[clamp(4rem,19vw,16rem)] font-extrabold leading-[0.8] tracking-tighter text-paper/95" aria-hidden="true">
+        crealify<span className="text-violet">.</span>
+      </p>
 
-  return (
-    <footer style={{ backgroundColor: '#0D0B1A' }}>
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.6 }}
-          className="grid sm:grid-cols-2 lg:grid-cols-3 gap-10 sm:gap-12"
-        >
-          {/* Brand */}
-          <div>
-            <div className="flex items-center gap-2 mb-4">
-              <div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ backgroundColor: '#893EB8' }}>
-                <Video size={16} className="text-white" fill="white" />
-              </div>
-              <span className="font-bold text-xl text-white">Crealify</span>
-            </div>
-            <p className="text-gray-400 text-xs sm:text-sm leading-relaxed mb-6 max-w-xs">
-              Studio UGC n°1 au Maroc. Vidéos authentiques, angles créatifs, résultats réels pour les marques marocaines. Basé à Casablanca.
-            </p>
-            <div className="flex gap-3">
-              {[
-                { Icon: InstagramIcon, label: 'Instagram', href: '#' },
-                { Icon: TiktokIcon, label: 'TikTok', href: '#' },
-                { Icon: YoutubeIcon, label: 'YouTube', href: '#' },
-              ].map((s) => (
-                <a
-                  key={s.label}
-                  href={s.href}
-                  aria-label={s.label}
-                  className="w-9 h-9 rounded-full flex items-center justify-center text-gray-400 hover:text-white hover:bg-white/10 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#893EB8]"
-                  style={{ backgroundColor: 'rgba(255,255,255,0.05)' }}
-                >
-                  <s.Icon size={18} />
-                </a>
-              ))}
-            </div>
-          </div>
-
-          {/* Navigation */}
-          <div>
-            <h3 className="text-white font-semibold text-sm mb-5 uppercase tracking-widest">Navigation</h3>
-            <ul className="space-y-3">
-              {navLinks.map((link) => (
-                <li key={link.href}>
-                  <button
-                    onClick={() => handleNavClick(link.href)}
-                    className="text-gray-400 text-sm hover:text-white transition-colors duration-150 focus:outline-none focus:text-white"
-                  >
-                    {link.label}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Contact */}
-          <div>
-            <h3 className="text-white font-semibold text-sm mb-5 uppercase tracking-widest">Contact</h3>
-            <ul className="space-y-3">
-              <li>
-                <a href="mailto:hello@crealify.ma" className="flex items-center gap-2.5 text-gray-400 text-sm hover:text-white transition-colors duration-150 focus:outline-none focus:text-white">
-                  <Mail size={14} style={{ color: '#893EB8', flexShrink: 0 }} />
-                  hello@crealify.ma
-                </a>
-              </li>
-              <li>
-                <a href={`https://wa.me/${whatsappNumber}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 text-gray-400 text-sm hover:text-white transition-colors duration-150 focus:outline-none focus:text-white">
-                  <Phone size={14} style={{ color: '#893EB8', flexShrink: 0 }} />
-                  +212 6 21 30 92 35
-                </a>
-              </li>
-              <li>
-                <span className="flex items-start gap-2.5 text-gray-400 text-sm">
-                  <MapPin size={14} style={{ color: '#893EB8', flexShrink: 0, marginTop: 2 }} />
-                  Casablanca, Maroc
-                </span>
-              </li>
-            </ul>
-          </div>
-        </motion.div>
-      </div>
-
-      {/* Bottom bar */}
-      <div className="border-t" style={{ borderColor: 'rgba(255,255,255,0.06)' }}>
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <p className="text-gray-500 text-xs">&copy; 2025 Crealify. Tous droits réservés.</p>
-          <div className="flex gap-4 sm:gap-6">
-            <a href="#" className="text-gray-500 text-xs hover:text-gray-300 transition-colors">Politique de confidentialité</a>
-            <a href="#" className="text-gray-500 text-xs hover:text-gray-300 transition-colors">Mentions légales</a>
+      <div className="mt-14 grid gap-10 border-t-2 border-paper/20 py-10 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="lg:col-span-2">
+          <p className="max-w-sm text-paper/70">Studio UGC à Casablanca. Des vidéos authentiques, des scripts qui convertissent, une livraison en 24&nbsp;h pour les marques marocaines.</p>
+          <div className="mt-5 flex gap-2">
+            {[{ Icon: InstagramIcon, label: 'Instagram' }, { Icon: TiktokIcon, label: 'TikTok' }, { Icon: YoutubeIcon, label: 'YouTube' }].map(({ Icon, label }) => (
+              <a key={label} href="#" aria-label={label} className="flex h-10 w-10 items-center justify-center border-2 border-paper/40 transition-colors hover:border-lemon hover:bg-lemon hover:text-ink">
+                <Icon size={18} />
+              </a>
+            ))}
           </div>
         </div>
+
+        <div>
+          <h3 className="mb-4 text-xs font-bold uppercase tracking-[0.18em] text-lemon">Navigation</h3>
+          <ul className="space-y-2.5">
+            {navLinks.map((l) => (
+              <li key={l.href}><button onClick={() => scrollToId(l.href)} className="text-paper/75 hover:text-paper hover:underline decoration-violet decoration-2 underline-offset-4">{l.label}</button></li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <h3 className="mb-4 text-xs font-bold uppercase tracking-[0.18em] text-lemon">Contact</h3>
+          <ul className="space-y-2.5 text-paper/75">
+            <li><a href="mailto:hello@crealify.ma" className="flex items-center gap-2 hover:text-paper"><Mail size={14} />hello@crealify.ma</a></li>
+            <li><a href={`https://wa.me/${whatsappNumber.replace('+', '')}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-paper"><Phone size={14} />+212 6 21 30 92 35</a></li>
+            <li className="flex items-center gap-2"><MapPin size={14} />Casablanca, Maroc</li>
+          </ul>
+        </div>
       </div>
-    </footer>
-  );
-};
+
+      <div className="flex flex-col justify-between gap-2 border-t-2 border-paper/20 py-6 text-xs text-paper/50 sm:flex-row">
+        <p>&copy; {new Date().getFullYear()} Crealify. Tous droits réservés.</p>
+        <p className="flex gap-5"><a href="#" className="hover:text-paper">Politique de confidentialité</a><a href="#" className="hover:text-paper">Mentions légales</a></p>
+      </div>
+    </div>
+  </footer>
+);
 
 export default Footer;
