@@ -1,4 +1,11 @@
+import { videoUrl } from '../utils/media';
+import nouhaila from '../assets/creators/nouhaila.jpeg';
+import anas from '../assets/creators/anas.jpeg';
+import kawtar from '../assets/creators/kawtar.jpg';
+import salma from '../assets/creators/salma.jpg';
+
 export interface StudioVideo {
+  poster: string;
   id: string;
   title: string;
   brand: string;
@@ -18,9 +25,10 @@ export interface StudioVideo {
 export const STUDIO_VIDEOS: StudioVideo[] = [
   {
     id: 'studio-lghazi',
+    poster: anas,
     title: 'Lghazi — Streetwear Urbain',
     brand: 'Lghazi Casablanca',
-    src: '/videos2/lghazi.mp4',
+    src: videoUrl('/videos2/lghazi.mp4'),
     category: 'Mode & Streetwear',
     categoryColor: '#893EB8',
     tag: 'Streetwear Maroc',
@@ -30,9 +38,10 @@ export const STUDIO_VIDEOS: StudioVideo[] = [
   },
   {
     id: 'studio-panda',
+    poster: salma,
     title: 'Panda Uniform — Tenues Pro',
     brand: 'Panda Uniform',
-    src: '/videos2/pandauniform-sanslogo.mp4',
+    src: videoUrl('/videos2/pandauniform-sanslogo.mp4'),
     category: 'B2B & Médical',
     categoryColor: '#0EA5E9',
     tag: 'Uniforme Pro',
@@ -42,9 +51,10 @@ export const STUDIO_VIDEOS: StudioVideo[] = [
   },
   {
     id: 'studio-wearbamboo',
+    poster: kawtar,
     title: 'WearBamboo — Éco-Textile',
     brand: 'WearBamboo Maroc',
-    src: '/videos2/Para_WearBamabo.mp4',
+    src: videoUrl('/videos2/Para_WearBamabo.mp4'),
     category: 'Textile Éco-Bio',
     categoryColor: '#10B981',
     tag: 'Fibre Naturelle',
@@ -54,9 +64,10 @@ export const STUDIO_VIDEOS: StudioVideo[] = [
   },
   {
     id: 'studio-temu',
+    poster: anas,
     title: 'Gadget Viral — E-commerce',
     brand: 'E-Com Trend',
-    src: '/videos2/produit_temu.mp4',
+    src: videoUrl('/videos2/produit_temu.mp4'),
     category: 'Tech & Lifestyle',
     categoryColor: '#F59E0B',
     tag: 'Viral TikTok',
@@ -66,9 +77,10 @@ export const STUDIO_VIDEOS: StudioVideo[] = [
   },
   {
     id: 'studio-tod',
+    poster: nouhaila,
     title: 'TOD Streaming — Nouhaila',
     brand: 'TOD TV MENA',
-    src: '/videos2/tod-nouhaila.mp4',
+    src: videoUrl('/videos2/tod-nouhaila.mp4'),
     category: 'App & Streaming',
     categoryColor: '#EC4899',
     tag: 'Divertissement',

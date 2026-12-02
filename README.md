@@ -48,3 +48,11 @@ export default tseslint.config({
   },
 })
 ```
+
+## Vidéos
+
+Les fichiers MP4 sont volumineux et **ne sont pas dans git** (voir `.gitignore`).
+
+- En local : placez-les dans `public/videos/` (`pyjama_femme.mp4`, `bestef.mp4`, `serrur_service.mp4`) et `public/videos2/` (`lghazi.mp4`, `pandauniform-sanslogo.mp4`, `Para_WearBamabo.mp4`, `produit_temu.mp4`, `tod-nouhaila.mp4`).
+- En production : hébergez-les sur un CDN/stockage (Cloudflare R2, Bunny, S3…) en gardant les mêmes chemins `/videos/...` et `/videos2/...`, puis définissez `VITE_VIDEO_BASE_URL=https://votre-cdn.com` au build.
+- Conseil : MP4 H.264 + AAC, 720×1280, < 8 Mo chacun, `-movflags +faststart`.

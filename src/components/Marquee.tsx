@@ -1,36 +1,18 @@
 import React from 'react';
-import { Sparkles, Zap, Award, Flame, TrendingUp } from 'lucide-react';
 
-const marqueeItems = [
-  { text: 'STUDIO UGC N°1 AU MAROC', icon: <Award size={14} className="text-[#F5C842]" /> },
-  { text: 'LIVRAISON EN 24H CHRONO', icon: <Zap size={14} className="text-white" /> },
-  { text: 'FORMATS 9:16 TIKTOK & REELS', icon: <Flame size={14} className="text-[#F5C842]" /> },
-  { text: 'SCRIPTS EN DARIJA & FRANÇAIS', icon: <Sparkles size={14} className="text-white" /> },
-  { text: 'ROAS & CONVERSIONS MAXIMUM', icon: <TrendingUp size={14} className="text-[#F5C842]" /> },
-  { text: 'CASABLANCA & TOUT LE MAROC', icon: <Award size={14} className="text-white" /> },
-];
+const items = ['Studio UGC n°1 au Maroc', 'Livraison en 24h', 'Scripts darija & français', 'Formats 9:16 TikTok & Reels', 'ROAS & conversions', 'Casablanca → tout le Maroc'];
 
-const Marquee: React.FC = () => {
-  return (
-    <div className="relative py-4 overflow-hidden bg-gradient-to-r from-[#0D0B1A] via-[#1A1530] to-[#0D0B1A] border-y border-purple-500/20 shadow-md z-20">
-      <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#893EB8]/10 to-transparent pointer-events-none" />
-
-      <div className="animate-marquee flex items-center gap-8 whitespace-nowrap">
-        {[...marqueeItems, ...marqueeItems].map((item, idx) => (
-          <div
-            key={idx}
-            className="inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-sm"
-          >
-            {item.icon}
-            <span className="text-xs font-bold text-white tracking-widest uppercase">
-              {item.text}
-            </span>
-          </div>
-        ))}
-      </div>
+const Marquee: React.FC = () => (
+  <div className="marquee overflow-hidden border-y-2 border-ink bg-ink py-4 text-paper" aria-hidden="true">
+    <div className="marquee-track items-center">
+      {[...items, ...items, ...items, ...items].map((t, i) => (
+        <span key={i} className="flex items-center whitespace-nowrap font-display text-xl font-bold uppercase tracking-tight sm:text-2xl">
+          {t}
+          <span className={`mx-6 inline-block h-3 w-3 rotate-45 ${i % 2 ? 'bg-lemon' : 'bg-violet'}`} />
+        </span>
+      ))}
     </div>
-  );
-};
+  </div>
+);
 
 export default Marquee;
-

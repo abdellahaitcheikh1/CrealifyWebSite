@@ -1,148 +1,84 @@
-import React from 'react';
-import { ArrowRight, MapPin, Zap, Star } from 'lucide-react';
+import React, { useState } from 'react';
+import { ArrowDownRight, MapPin, Star } from 'lucide-react';
 import { motion } from 'framer-motion';
-import UGCVideoShowcase from './UGCVideoShowcase';
+import SmartVideo from './SmartVideo';
+import { scrollToId } from './Header';
+import { SHOWCASE_VIDEOS } from '../data/ugcVideos';
 
-const containerVariants = {
-  hidden: {},
-  visible: {
-    transition: { staggerChildren: 0.08, delayChildren: 0.1 },
-  },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 18 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] as const },
-  },
-};
+const tilt = ['-rotate-3 lg:translate-y-6', 'rotate-0 lg:-translate-y-4', 'rotate-3 lg:translate-y-10'];
 
 const Hero: React.FC = () => {
-  const scrollToSection = (href: string) => {
-    const el = document.querySelector(href);
-    if (el) {
-      const top = el.getBoundingClientRect().top + window.scrollY - 70;
-      window.scrollTo({ top, behavior: 'smooth' });
-    }
-  };
+  const [sound, setSound] = useState<string | null>(null);
 
   return (
-    <section
-      className="relative min-h-screen bg-gradient-to-b from-[#FAF8FC] via-white to-[#FAFAF9] pt-20 sm:pt-24 lg:pt-28 pb-12 sm:pb-16 lg:pb-20 overflow-hidden"
-      aria-label="Section principale - Vidéos UGC au Maroc"
-    >
-      {/* Clean 2D Soft Ambient Radial Glows */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-32 -left-32 w-[350px] sm:w-[500px] h-[350px] sm:h-[500px] rounded-full blur-3xl opacity-40"
-        style={{ background: 'radial-gradient(circle, rgba(137,62,184,0.12) 0%, transparent 70%)' }}
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-1/3 -right-32 w-[300px] sm:w-[450px] h-[300px] sm:h-[450px] rounded-full blur-3xl opacity-30"
-        style={{ background: 'radial-gradient(circle, rgba(245,200,66,0.12) 0%, transparent 70%)' }}
-      />
-
-      <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full z-10">
-        {/* Top: Headline & Value Proposition */}
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-          className="text-center max-w-3xl mx-auto space-y-4 sm:space-y-5 mb-8 sm:mb-12"
-        >
-          {/* Location badge */}
-          <motion.div variants={itemVariants} className="flex justify-center px-2">
-            <div className="inline-flex items-center gap-1.5 sm:gap-2 bg-white/95 border border-purple-100 rounded-full px-3 py-1.5 sm:px-4 sm:py-2 shadow-sm max-w-full">
-              <span className="w-2 h-2 rounded-full bg-[#893EB8] animate-pulse shrink-0" aria-hidden="true" />
-              <MapPin size={13} className="text-[#893EB8] shrink-0" />
-              <span className="text-[9.5px] xs:text-[10.5px] sm:text-xs font-bold text-gray-700 tracking-wider uppercase truncate">
-                Studio UGC — Casablanca — Tout le Maroc
-              </span>
-            </div>
-          </motion.div>
-
-          {/* Headline with responsive typography */}
-          <motion.div variants={itemVariants}>
-            <h1 className="text-3xl xs:text-4xl sm:text-5xl md:text-6xl font-black leading-[1.12] sm:leading-[1.08] text-gray-900 tracking-tight">
-              Des vidéos UGC
-              <br />
-              qui font{' '}
-              <span
-                className="relative inline-block"
-                style={{
-                  color: '#893EB8',
-                  textDecoration: 'underline',
-                  textDecorationColor: '#F5C842',
-                  textDecorationThickness: '5px',
-                  textUnderlineOffset: '6px',
-                }}
-              >
-                vendre&nbsp;!
-              </span>
-            </h1>
-          </motion.div>
-
-          {/* Subtext */}
-          <motion.p
-            variants={itemVariants}
-            className="text-sm sm:text-base md:text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed px-2 sm:px-0"
-          >
-            Nous créons des vidéos UGC authentiques, créatives et pensées pour convertir sur TikTok & Instagram Reels,
-            spécialement pour les marques marocaines.
+    <section className="grain relative overflow-hidden bg-paper pt-28 pb-16 lg:pt-36 lg:pb-24" aria-label="Vidéos UGC au Maroc">
+      <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-14 px-5 lg:grid-cols-12 lg:gap-8 lg:px-8">
+        <div className="min-w-0 lg:col-span-6">
+          <motion.p initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mb-6 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-ink/70">
+            <MapPin size={14} className="text-violet" /> Studio UGC · Casablanca · Tout le Maroc
           </motion.p>
 
-          {/* CTA Buttons with responsive flex */}
-          <motion.div
-            variants={itemVariants}
-            className="flex flex-col sm:flex-row justify-center gap-3 sm:gap-3.5 items-stretch sm:items-center pt-2 max-w-sm sm:max-w-none mx-auto w-full"
+          <motion.h1
+            initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+            className="font-display text-[clamp(2.9rem,8.2vw,6.6rem)] font-extrabold leading-[0.92]"
           >
-            <button
-              onClick={() => scrollToSection('#tarifs')}
-              className="group inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#893EB8] text-white font-bold text-sm min-h-[46px] transition-all duration-300 hover:bg-[#6B2F93] hover:shadow-xl hover:shadow-purple-500/30 hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-[#893EB8] focus:ring-offset-2 active:scale-98"
-            >
-              <span>Découvrir nos tarifs</span>
-              <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
-            </button>
+            Des vidéos
+            <br />
+            <span className="serif-i text-violet">UGC</span> qui font
+            <br />
+            <span className="relative inline-block">
+              vendre
+              <svg aria-hidden="true" viewBox="0 0 300 18" preserveAspectRatio="none" className="absolute -bottom-2 left-0 h-3 w-full text-lemon">
+                <path d="M2 12 C 60 2, 120 18, 180 8 S 270 6, 298 11" fill="none" stroke="currentColor" strokeWidth="7" strokeLinecap="round" />
+              </svg>
+            </span>
+            <span className="text-coral">.</span>
+          </motion.h1>
 
-            <button
-              onClick={() => scrollToSection('#processus')}
-              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full border-2 border-gray-200 bg-white text-gray-700 font-bold text-sm min-h-[46px] transition-all duration-200 hover:border-[#893EB8] hover:text-[#893EB8] shadow-sm focus:outline-none focus:ring-2 focus:ring-[#893EB8] active:scale-98"
-            >
+          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.25 }} className="mt-8 max-w-md text-base leading-relaxed text-ink/75 sm:text-lg">
+            Des créateurs marocains, des scripts en darija ou en français, un montage prêt pour TikTok, Reels et Meta Ads. Livré en 24&nbsp;h.
+          </motion.p>
+
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.35 }} className="mt-9 flex flex-col gap-4 sm:flex-row sm:items-center">
+            <button onClick={() => scrollToId('#tarifs')} className="press inline-flex items-center justify-center gap-2 border-2 border-ink bg-violet px-7 py-4 text-base font-bold text-white shadow-hard">
+              Voir les tarifs <ArrowDownRight size={18} />
+            </button>
+            <button onClick={() => scrollToId('#processus')} className="text-base font-bold underline decoration-2 decoration-lemon underline-offset-8 hover:decoration-violet">
               Comment ça marche
             </button>
           </motion.div>
 
-          {/* Trust Indicators */}
-          <motion.div
-            variants={itemVariants}
-            className="pt-2 flex flex-wrap items-center justify-center gap-2.5 sm:gap-4 text-[11px] sm:text-xs font-semibold text-gray-500"
-          >
-            <span className="flex items-center gap-1.5 text-gray-700 font-bold">
-              <Zap size={13} className="text-[#F5C842]" />
-              Livraison en 24h
-            </span>
-            <span className="hidden xs:inline">•</span>
-            <span className="text-gray-700 font-bold">Formats 9:16 Reels & TikTok</span>
-            <span className="hidden xs:inline">•</span>
-            <span className="flex items-center gap-1 text-gray-700 font-bold">
-              <Star size={12} fill="#F5C842" color="#F5C842" />
-              4.9/5 Avis clients
-            </span>
-          </motion.div>
-        </motion.div>
+          <dl className="mt-12 grid max-w-md grid-cols-3 gap-4 border-t-2 border-ink pt-5">
+            {[['24h', 'livraison'], ['9:16', 'Reels & TikTok'], ['4.9', 'avis clients']].map(([k, v]) => (
+              <div key={k}>
+                <dt className="font-display text-3xl font-extrabold">{k === '4.9' ? <span className="inline-flex items-center gap-1">{k}<Star size={16} fill="#f5c842" stroke="#14110f" /></span> : k}</dt>
+                <dd className="text-xs font-semibold uppercase tracking-wider text-ink/60">{v}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
 
-        {/* Centerpiece: Exactly 3 UGC Videos Showcase Side by Side */}
-        <motion.div
-          initial={{ opacity: 0, y: 25 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.25 }}
-          className="w-full"
-        >
-          <UGCVideoShowcase />
-        </motion.div>
+        {/* 3 live videos */}
+        <div className="min-w-0 lg:col-span-6">
+          <div className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-6 pt-4 lg:mx-0 lg:grid lg:grid-cols-3 lg:gap-5 lg:overflow-visible lg:px-0 lg:pb-12">
+            {SHOWCASE_VIDEOS.map((v, i) => (
+              <motion.figure
+                key={v.id}
+                initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 + i * 0.12, duration: 0.7 }}
+                className={`w-[62vw] max-w-[260px] shrink-0 snap-center lg:w-auto lg:max-w-none ${tilt[i]}`}
+              >
+                <div className="border-2 border-ink bg-paper p-1.5 shadow-hard">
+                  <SmartVideo src={v.src} poster={v.poster} alt={v.title} soundOn={sound === v.id} onToggleSound={() => setSound(sound === v.id ? null : v.id)} />
+                </div>
+                <figcaption className="mt-3 flex items-center justify-between gap-2 text-xs font-bold">
+                  <span className="truncate">{v.title}</span>
+                  <span className="shrink-0 border-2 border-ink px-1.5 py-0.5" style={{ background: v.categoryColor, color: '#fff' }}>{v.creator}</span>
+                </figcaption>
+              </motion.figure>
+            ))}
+          </div>
+          <p className="mt-2 text-center text-xs font-semibold text-ink/55 lg:text-left">Touchez une vidéo pour la mettre en pause · carré en haut à droite pour le son</p>
+        </div>
       </div>
     </section>
   );
